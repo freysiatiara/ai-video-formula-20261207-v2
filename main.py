@@ -60,6 +60,10 @@ def main():
         raise SystemExit("self-check failed: written text differs from ENTRY")
     if not 1 <= len(written) <= 1000 or not written.strip():
         raise SystemExit("self-check failed: entry outside 1-1000 char gate")
+    # Exact-length guard: v2 entry is pinned at 996 chars; any drift
+    # means the entry text itself changed, which must never happen here.
+    if len(written) != 996:
+        raise SystemExit("self-check failed: entry length must be 996 chars")
 
 
 if __name__ == "__main__":
